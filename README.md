@@ -1,6 +1,8 @@
 # Clínica Veterinaria — API REST
 
-API REST para gestionar los **dueños** y las **mascotas** de una clínica veterinaria. Proyecto de práctica de backend con Java y Spring Boot, con un frontend en Angular que la consume.
+API REST para gestionar los **dueños** y las **mascotas** de una clínica veterinaria, con un frontend en Angular que la consume.
+
+> Basado en un ejercicio práctico del curso **Desarrollo de APIs con Spring Boot** de [TodoCode Academy](https://todocodeacademy.com).
 
 **Frontend:** [clinicaVeterinariaFront](https://github.com/briansablich/clinicaVeterinariaFront)
 
