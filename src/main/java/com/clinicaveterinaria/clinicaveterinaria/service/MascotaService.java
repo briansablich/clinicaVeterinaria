@@ -1,79 +1,90 @@
 package com.clinicaveterinaria.clinicaveterinaria.service;
 
-import com.clinicaveterinaria.clinicaveterinaria.dto.MascoDuenioDTO;
+import com.clinicaveterinaria.clinicaveterinaria.config.DemoProperties;
+import com.clinicaveterinaria.clinicaveterinaria.dto.Mapper;
+import com.clinicaveterinaria.clinicaveterinaria.dto.MascotaRequest;
+import com.clinicaveterinaria.clinicaveterinaria.dto.MascotaResponse;
+import com.clinicaveterinaria.clinicaveterinaria.exception.LimitExceededException;
+import com.clinicaveterinaria.clinicaveterinaria.exception.ResourceNotFoundException;
 import com.clinicaveterinaria.clinicaveterinaria.model.Duenio;
 import com.clinicaveterinaria.clinicaveterinaria.model.Mascota;
+import com.clinicaveterinaria.clinicaveterinaria.repository.IDuenioRepository;
 import com.clinicaveterinaria.clinicaveterinaria.repository.IMascotaRepository;
+import java.text.Collator;
+import java.util.Comparator;
 import java.util.List;
-import org.springframework.beans.factory.annotation.Autowired;
+import java.util.Locale;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 
 @Service
+@Transactional
 public class MascotaService implements IMascotaService {
 
-    @Autowired
-    private final IMascotaRepository iMascoRepo;
+    private static final Comparator<MascotaResponse> POR_NOMBRE;
 
-    @Autowired
-    private final IDuenioService iDuenioServ;
+    static {
+        Collator es = Collator.getInstance(Locale.forLanguageTag("es-AR"));
+        es.setStrength(Collator.PRIMARY);
+        POR_NOMBRE = Comparator.comparing(MascotaResponse::nombre, es);
+    }
 
-    public MascotaService(IMascotaRepository iMascoRepo, IDuenioService iDuenioServ) {
-        this.iMascoRepo = iMascoRepo;
-        this.iDuenioServ = iDuenioServ;
+    private final IMascotaRepository mascotaRepo;
+    private final IDuenioRepository duenioRepo;
+    private final DemoProperties demo;
+
+    public MascotaService(IMascotaRepository mascotaRepo, IDuenioRepository duenioRepo, DemoProperties demo) {
+        this.mascotaRepo = mascotaRepo;
+        this.duenioRepo = duenioRepo;
+        this.demo = demo;
     }
 
     @Override
-    public void saveMascota(Mascota masco) {
-        if (masco.getDuenio() != null) {
-            Duenio duenioAux = iDuenioServ.findDuenio(masco.getDuenio().getIdDuenio());
-            masco.setDuenio(duenioAux);
+    @Transactional(readOnly = true)
+    public List<MascotaResponse> listar(String raza) {
+        List<Mascota> mascotas = StringUtils.hasText(raza)
+                ? mascotaRepo.findByRazaContainingIgnoreCaseOrderByNombreAsc(raza.trim())
+                : mascotaRepo.findAllByOrderByNombreAsc();
+        return mascotas.stream().map(Mapper::toResponse).sorted(POR_NOMBRE).toList();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public MascotaResponse obtener(Long id) {
+        return Mapper.toResponse(buscar(id));
+    }
+
+    @Override
+    public MascotaResponse crear(MascotaRequest request) {
+        if (demo.maxMascotas() > 0 && mascotaRepo.count() >= demo.maxMascotas()) {
+            throw new LimitExceededException("La demo admite hasta " + demo.maxMascotas()
+                    + " mascotas. Los datos se reinician automáticamente cada pocas horas.");
         }
-        iMascoRepo.save(masco);
+        Mascota mascota = new Mascota();
+        Mapper.apply(request, mascota, buscarDuenio(request.idDuenio()));
+        return Mapper.toResponse(mascotaRepo.save(mascota));
     }
 
     @Override
-    public List<Mascota> getMascotas() {
-        List<Mascota> listaMascotas = iMascoRepo.findAll();
-        return listaMascotas;
+    public MascotaResponse actualizar(Long id, MascotaRequest request) {
+        Mascota mascota = buscar(id);
+        Mapper.apply(request, mascota, buscarDuenio(request.idDuenio()));
+        return Mapper.toResponse(mascota);
     }
 
     @Override
-    public List<Mascota> getMascotasPorRaza(String cadena) {
-        List<Mascota> listaMascotas = iMascoRepo.findAll();
-        listaMascotas.removeIf(c -> !c.getRaza().toLowerCase().contains(cadena.toLowerCase()));
-        return listaMascotas;
+    public void eliminar(Long id) {
+        mascotaRepo.delete(buscar(id));
     }
 
-    @Override
-    public Mascota editMascota(Mascota masco) {
-        iMascoRepo.save(masco);
-        return iMascoRepo.findById(masco.getIdMascota()).orElse(null);
+    private Mascota buscar(Long id) {
+        return mascotaRepo.findWithDuenioByIdMascota(id)
+                .orElseThrow(() -> new ResourceNotFoundException("No existe una mascota con id " + id));
     }
 
-    @Override
-    public Mascota findMascota(Long idMascota) {
-        return iMascoRepo.findById(idMascota).orElse(null);
+    private Duenio buscarDuenio(Long idDuenio) {
+        return duenioRepo.findById(idDuenio)
+                .orElseThrow(() -> new ResourceNotFoundException("No existe un dueño con id " + idDuenio));
     }
-
-    @Override
-    public MascoDuenioDTO findMascoDuenioDTO(Long idMascota) {
-        Mascota mascoAux = iMascoRepo.findById(idMascota).orElse(null);
-        if (mascoAux == null) {
-            return null;
-        } else {
-            MascoDuenioDTO mdDTO = new MascoDuenioDTO();
-            mdDTO.setApellidoDuenio(mascoAux.getDuenio().getApellido());
-            mdDTO.setNombreDuenio(mascoAux.getDuenio().getNombre());
-            mdDTO.setEspecie(mascoAux.getEspecie());
-            mdDTO.setRaza(mascoAux.getRaza());
-            mdDTO.setNombreMascota(mascoAux.getNombre());
-            return mdDTO;
-        }
-    }
-
-    @Override
-    public void deleteMascota(Long idMascota) {
-        iMascoRepo.deleteById(idMascota);
-    }
-
 }

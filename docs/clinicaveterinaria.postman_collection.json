@@ -1,130 +1,291 @@
 {
-	"info": {
-		"_postman_id": "6fadf9e6-cc7d-49e5-ba6b-0bdc91489e81",
-		"name": "4-ClinicaVeterinaria",
-		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
-	},
-	"item": [
-		{
-			"name": "1-AgregarDuenios",
-			"request": {
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": " {\r\n     \"id_duenio\" : 1, \r\n     \"dni\": 12345678,\r\n     \"nombre\" : \"Bjorn\",\r\n     \"apellido\" : \"Iron Side\",\r\n     \"celular\" : \"15442356\"\r\n    \r\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8080/duenio/crear",
-					"host": [
-						"localhost"
-					],
-					"port": "8080",
-					"path": [
-						"duenio",
-						"crear"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "2-TraerDuenios",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8080/duenio/traer",
-					"host": [
-						"localhost"
-					],
-					"port": "8080",
-					"path": [
-						"duenio",
-						"traer"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "3-AgregarMascota",
-			"request": {
-				"method": "POST",
-				"header": [],
-				"body": {
-					"mode": "raw",
-					"raw": "{\r\n    \"id_mascota\" : 3,\r\n     \"nombre\" : \"Jade\",\r\n     \"especie\" : \"Perro\",\r\n     \"raza\":\"Caniche\",\r\n     \"color\" : \"Blanco\",\r\n     \"duenio\" : {\r\n         \"id_duenio\" : 1\r\n     }\r\n}",
-					"options": {
-						"raw": {
-							"language": "json"
-						}
-					}
-				},
-				"url": {
-					"raw": "localhost:8080/mascotas/crear",
-					"host": [
-						"localhost"
-					],
-					"port": "8080",
-					"path": [
-						"mascotas",
-						"crear"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "4-TraerMascotas",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8080/mascotas/traer",
-					"host": [
-						"localhost"
-					],
-					"port": "8080",
-					"path": [
-						"mascotas",
-						"traer"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "5-TraerCaniches",
-			"request": {
-				"method": "GET",
-				"header": [],
-				"url": {
-					"raw": "localhost:8080/mascotas/traer-caniches",
-					"host": [
-						"localhost"
-					],
-					"port": "8080",
-					"path": [
-						"mascotas",
-						"traer-caniches"
-					]
-				}
-			},
-			"response": []
-		},
-		{
-			"name": "6-TraerMascoDuenios(DTO)",
-			"request": {
-				"method": "GET",
-				"header": []
-			},
-			"response": []
-		}
-	]
+  "info": {
+    "name": "Clínica Veterinaria API",
+    "description": "Colección de la API REST. Ajustá la variable baseUrl (local: http://localhost:8080).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Dueños",
+      "item": [
+        {
+          "name": "Listar dueños",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/duenios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "duenios"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Traer dueño",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/duenios/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "duenios",
+                "1"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Crear dueño",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/duenios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "duenios"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dni\": \"34567890\",\n  \"nombre\": \"Carolina\",\n  \"apellido\": \"Ibáñez\",\n  \"celular\": \"11 5555-0300\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Actualizar dueño",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/duenios/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "duenios",
+                "1"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dni\": \"31458207\",\n  \"nombre\": \"Lucía\",\n  \"apellido\": \"Fernández\",\n  \"celular\": \"11 5555-0999\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Eliminar dueño",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/duenios/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "duenios",
+                "1"
+              ]
+            },
+            "description": "Devuelve 409 si el dueño tiene mascotas."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mascotas",
+      "item": [
+        {
+          "name": "Listar mascotas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/mascotas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "mascotas"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Filtrar por raza",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/mascotas?raza=retriever",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "mascotas"
+              ],
+              "query": [
+                {
+                  "key": "raza",
+                  "value": "retriever"
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Traer mascota",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/mascotas/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "mascotas",
+                "1"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Crear mascota",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/mascotas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "mascotas"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Uma\",\n  \"especie\": \"Perro\",\n  \"raza\": \"Galgo\",\n  \"color\": \"Atigrado\",\n  \"idDuenio\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Actualizar mascota",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/mascotas/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "mascotas",
+                "1"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Luna\",\n  \"especie\": \"Perro\",\n  \"raza\": \"Golden Retriever\",\n  \"color\": \"Dorado claro\",\n  \"idDuenio\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Eliminar mascota",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/mascotas/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "mascotas",
+                "1"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    }
+  ]
 }
