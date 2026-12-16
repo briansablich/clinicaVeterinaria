@@ -4,7 +4,7 @@ API REST para gestionar los **dueños** y las **mascotas** de una clínica veter
 
 > Basado en un ejercicio práctico del curso **Desarrollo de APIs con Spring Boot** de [TodoCode Academy](https://todocodeacademy.com). Sobre esa base agregué rutas REST, DTOs, validaciones, manejo de errores, tests, documentación con Swagger y una demo pública.
 
-**Demo:** _próximamente_ · **Frontend:** [clinicaVeterinariaFront](https://github.com/briansablich/clinicaVeterinariaFront)
+**Demo:** [clinica-veterinaria-front.vercel.app](https://clinica-veterinaria-front.vercel.app) · **API (Swagger):** [clinicaveterinaria-api.onrender.com/swagger-ui.html](https://clinicaveterinaria-api.onrender.com/swagger-ui.html) · **Frontend:** [clinicaVeterinariaFront](https://github.com/briansablich/clinicaVeterinariaFront)
 
 ## Stack
 
@@ -69,7 +69,7 @@ También hay una colección de Postman en [`docs/`](docs/clinicaveterinaria.post
 
 ## Demo pública
 
-La demo corre con el perfil `demo`, pensado para que cualquiera pueda probarla sin consumir recursos de más:
+La demo está en [clinica-veterinaria-front.vercel.app](https://clinica-veterinaria-front.vercel.app) y la API se puede probar desde [Swagger UI](https://clinicaveterinaria-api.onrender.com/swagger-ui.html). Corre con el perfil `demo`, pensado para que cualquiera pueda probarla sin consumir recursos de más:
 
 | | |
 |---|---|
