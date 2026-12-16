@@ -10,13 +10,26 @@ import com.clinicaveterinaria.clinicaveterinaria.exception.ResourceNotFoundExcep
 import com.clinicaveterinaria.clinicaveterinaria.model.Duenio;
 import com.clinicaveterinaria.clinicaveterinaria.repository.IDuenioRepository;
 import com.clinicaveterinaria.clinicaveterinaria.repository.IMascotaRepository;
+import java.text.Collator;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @Transactional
 public class DuenioService implements IDuenioService {
+
+    /** Orden alfabético en español: "Álvarez" va junto a "Acosta", no después de la Z. */
+    private static final Comparator<DuenioResponse> POR_APELLIDO_Y_NOMBRE;
+
+    static {
+        Collator es = Collator.getInstance(Locale.forLanguageTag("es-AR"));
+        es.setStrength(Collator.PRIMARY);
+        POR_APELLIDO_Y_NOMBRE = Comparator.comparing(DuenioResponse::apellido, es)
+                .thenComparing(DuenioResponse::nombre, es);
+    }
 
     private final IDuenioRepository duenioRepo;
     private final IMascotaRepository mascotaRepo;
@@ -31,7 +44,10 @@ public class DuenioService implements IDuenioService {
     @Override
     @Transactional(readOnly = true)
     public List<DuenioResponse> listar() {
-        return duenioRepo.findAllByOrderByApellidoAscNombreAsc().stream().map(Mapper::toResponse).toList();
+        return duenioRepo.findAllByOrderByApellidoAscNombreAsc().stream()
+                .map(Mapper::toResponse)
+                .sorted(POR_APELLIDO_Y_NOMBRE)
+                .toList();
     }
 
     @Override

@@ -155,4 +155,19 @@ class ApiIntegrationTest {
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.title").value("Límite de la demo"));
     }
+
+    @Test
+    void ordenaLosDueniosAlfabeticamenteEnEspanol() throws Exception {
+        String json = """
+                {"dni":"%s","nombre":"X","apellido":"%s","celular":"11 5555-0000"}
+                """;
+        mvc.perform(post("/api/duenios").contentType(MediaType.APPLICATION_JSON).content(json.formatted("30000001", "Zapata")));
+        mvc.perform(post("/api/duenios").contentType(MediaType.APPLICATION_JSON).content(json.formatted("30000002", "Álvarez")));
+        mvc.perform(post("/api/duenios").contentType(MediaType.APPLICATION_JSON).content(json.formatted("30000003", "Benítez")));
+
+        mvc.perform(get("/api/duenios"))
+                .andExpect(jsonPath("$[0].apellido").value("Álvarez"))
+                .andExpect(jsonPath("$[1].apellido").value("Benítez"))
+                .andExpect(jsonPath("$[2].apellido").value("Zapata"));
+    }
 }

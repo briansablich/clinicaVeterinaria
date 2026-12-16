@@ -111,7 +111,7 @@ docker run -p 8080:8080 -e SPRING_PROFILES_ACTIVE=demo clinica-api
 ./mvnw test
 ```
 
-Son tests de integración con MockMvc sobre H2: alta y relación dueño-mascota, validaciones, 404, DNI duplicado, borrado de un dueño con mascotas, filtro por raza, cambio de dueño y límite de la demo.
+Son tests de integración con MockMvc sobre H2: alta y relación dueño-mascota, validaciones, 404, DNI duplicado, borrado de un dueño con mascotas, filtro por raza, cambio de dueño, orden alfabético en español y límite de la demo.
 
 ## Configuración
 

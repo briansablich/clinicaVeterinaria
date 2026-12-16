@@ -10,7 +10,10 @@ import com.clinicaveterinaria.clinicaveterinaria.model.Duenio;
 import com.clinicaveterinaria.clinicaveterinaria.model.Mascota;
 import com.clinicaveterinaria.clinicaveterinaria.repository.IDuenioRepository;
 import com.clinicaveterinaria.clinicaveterinaria.repository.IMascotaRepository;
+import java.text.Collator;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
@@ -18,6 +21,14 @@ import org.springframework.util.StringUtils;
 @Service
 @Transactional
 public class MascotaService implements IMascotaService {
+
+    private static final Comparator<MascotaResponse> POR_NOMBRE;
+
+    static {
+        Collator es = Collator.getInstance(Locale.forLanguageTag("es-AR"));
+        es.setStrength(Collator.PRIMARY);
+        POR_NOMBRE = Comparator.comparing(MascotaResponse::nombre, es);
+    }
 
     private final IMascotaRepository mascotaRepo;
     private final IDuenioRepository duenioRepo;
@@ -35,7 +46,7 @@ public class MascotaService implements IMascotaService {
         List<Mascota> mascotas = StringUtils.hasText(raza)
                 ? mascotaRepo.findByRazaContainingIgnoreCaseOrderByNombreAsc(raza.trim())
                 : mascotaRepo.findAllByOrderByNombreAsc();
-        return mascotas.stream().map(Mapper::toResponse).toList();
+        return mascotas.stream().map(Mapper::toResponse).sorted(POR_NOMBRE).toList();
     }
 
     @Override
