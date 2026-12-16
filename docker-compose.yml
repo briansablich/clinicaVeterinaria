@@ -26,7 +26,7 @@ services:
       timeout: 10s
       retries: 10
   clinicaveterinariafront:
-    build: "C:/Repositorios/clinicaveterinariafront/clinicaveterinariafront"
+    build: ../clinicaVeterinariaFront
     container_name: clinicaveterinariafront
     restart: always
     depends_on:
