@@ -1,13 +1,18 @@
 package com.clinicaveterinaria.clinicaveterinaria.service;
 
-import com.clinicaveterinaria.clinicaveterinaria.model.Duenio;
+import com.clinicaveterinaria.clinicaveterinaria.dto.DuenioRequest;
+import com.clinicaveterinaria.clinicaveterinaria.dto.DuenioResponse;
 import java.util.List;
 
-
 public interface IDuenioService {
-    public void saveDuenio(Duenio duen);
-    public List<Duenio> getDuenios();
-    public Duenio editDuenio(Duenio duen);
-    public Duenio findDuenio(Long idDuenio);
-    public void deleteDuenio(Long idDuenio);
+
+    List<DuenioResponse> listar();
+
+    DuenioResponse obtener(Long id);
+
+    DuenioResponse crear(DuenioRequest request);
+
+    DuenioResponse actualizar(Long id, DuenioRequest request);
+
+    void eliminar(Long id);
 }
